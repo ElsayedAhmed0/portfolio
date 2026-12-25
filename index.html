@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Elsayed Khalil &middot; Front-end &middot; UI developer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./main.css" />
+    <style>
+      /* The page was written to run inside a preview frame that lets it scroll
+         as a normal document instead of a fixed-height pane. */
+      html,
+      body,
+      #root {
+        position: static !important;
+        height: auto !important;
+        overflow: visible !important;
+        overflow-x: clip !important;
+        overscroll-behavior: auto !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      /* The page expects these hooks from its host. Here they are local. */
+      window.instinctFile = {
+        initialRoute: "/",
+        route: function () {},
+        asset: function (path) {
+          return new URL(path, document.baseURI).href;
+        },
+        request: function () {
+          return Promise.resolve({ status: "unavailable" });
+        },
+        live: {
+          subscribe: function () {
+            return function () {};
+          },
+          hold: function () {},
+          reveal: function () {}
+        }
+      };
+    </script>
+    <script>
+      /* The language toggle sets direction on <main>. Mirror it on <html> so the
+         document itself is marked Arabic and RTL for the browser and screen readers. */
+      (function () {
+        function sync() {
+          var main = document.querySelector("main");
+          if (!main) return;
+          var dir = main.getAttribute("dir") || getComputedStyle(main).direction;
+          if (!dir) return;
+          if (document.documentElement.getAttribute("dir") !== dir) {
+            document.documentElement.setAttribute("dir", dir);
+          }
+          var lang = dir === "rtl" ? "ar" : "en";
+          if (document.documentElement.lang !== lang) {
+            document.documentElement.lang = lang;
+          }
+        }
+        var root = document.getElementById("root");
+        new MutationObserver(sync).observe(root, {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["dir", "class"]
+        });
+        document.addEventListener("DOMContentLoaded", sync);
+        sync();
+      })();
+    </script>
+    <script src="./main.js"></script>
+  </body>
+</html>
